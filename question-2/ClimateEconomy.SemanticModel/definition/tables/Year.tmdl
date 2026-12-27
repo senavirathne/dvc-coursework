@@ -1,0 +1,14 @@
+/// Annual observation year used by both facts.
+table Year
+
+	column Year
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition Year = m
+		mode: import
+		source =
+				#table(type table [Year=Int64.Type], List.Transform(StudyYears, each {_}))

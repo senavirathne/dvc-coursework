@@ -1,0 +1,137 @@
+/// One row per country, year, and selected World Economic Outlook indicator.
+table 'Economic Fact'
+
+	/// Constant 2021 PPP international dollars per person.
+	measure 'GDP per person (PPP)' =
+			CALCULATE(AVERAGE('Economic Fact'[Value]), 'Economic Indicator'[Code] = "NGDPRPPPPC")
+		formatString: #,0
+		displayFolder: Economy
+
+	/// Published WEO population scale is millions of people.
+	measure 'Population (millions)' =
+			CALCULATE(SUM('Economic Fact'[Value]), 'Economic Indicator'[Code] = "LP")
+		formatString: #,0.000
+		displayFolder: Economy
+
+	/// Annual real GDP growth as a percent, with numeric values such as 2.5 for 2.5%.
+	measure 'Real GDP growth' =
+			CALCULATE(AVERAGE('Economic Fact'[Value]), 'Economic Indicator'[Code] = "NGDP_RPCH")
+		formatString: 0.0"%"
+		displayFolder: Economy
+
+	measure 'Impact snapshot year' =
+			SELECTEDVALUE('Snapshot Year'[Year], 2024)
+		formatString: 0
+		displayFolder: Income and impacts
+
+	measure 'Impact snapshot label' =
+			"Reported impacts and income in " & FORMAT([Impact snapshot year], "0")
+		displayFolder: Income and impacts
+
+	measure 'GDP per person in snapshot' =
+			VAR ComparisonYear = [Impact snapshot year]
+			RETURN CALCULATE([GDP per person (PPP)], 'Year'[Year] = ComparisonYear)
+		formatString: #,0
+		displayFolder: Income and impacts
+
+	measure 'Population in snapshot' =
+			VAR ComparisonYear = [Impact snapshot year]
+			RETURN CALCULATE([Population (millions)], 'Year'[Year] = ComparisonYear)
+		formatString: #,0.000
+		displayFolder: Income and impacts
+
+	measure 'Real growth in snapshot' =
+			VAR ComparisonYear = [Impact snapshot year]
+			RETURN CALCULATE([Real GDP growth], 'Year'[Year] = ComparisonYear)
+		formatString: 0.0"%"
+		displayFolder: Income and impacts
+
+	/// Countries with both GDP per person and a population-normalized impact observation in one year.
+	measure 'Countries with matched observations' =
+			IF(NOT HASONEVALUE('Year'[Year]), BLANK(),
+			VAR Pairs =
+			    FILTER(
+			        ADDCOLUMNS(
+			            ALLSELECTED('Country'[Country]),
+			            "@Income", CALCULATE([GDP per person (PPP)]),
+			            "@Impact", CALCULATE([People affected per 100,000])
+			        ),
+			        NOT ISBLANK([@Income]) && NOT ISBLANK([@Impact])
+			    )
+			RETURN COUNTROWS(Pairs)
+			)
+		formatString: 0
+		displayFolder: Income and impacts
+
+	/// Spearman rank correlation across selected countries, with average ranks for ties. Uses matched pairs only and needs at least three countries.
+	measure 'Income–impact Spearman rho' =
+			IF(NOT HASONEVALUE('Year'[Year]), BLANK(),
+			VAR Pairs =
+			    FILTER(
+			        ADDCOLUMNS(
+			            ALLSELECTED('Country'[Country]),
+			            "@Income", CALCULATE([GDP per person (PPP)]),
+			            "@Impact", CALCULATE([People affected per 100,000])
+			        ),
+			        NOT ISBLANK([@Income]) && NOT ISBLANK([@Impact])
+			    )
+			VAR Ranks =
+			    ADDCOLUMNS(
+			        Pairs,
+			        "@IncomeRank",
+			            VAR Income = [@Income]
+			            RETURN COUNTROWS(FILTER(Pairs, [@Income] < Income)) + (1 + COUNTROWS(FILTER(Pairs, [@Income] = Income))) / 2,
+			        "@ImpactRank",
+			            VAR Impact = [@Impact]
+			            RETURN COUNTROWS(FILTER(Pairs, [@Impact] < Impact)) + (1 + COUNTROWS(FILTER(Pairs, [@Impact] = Impact))) / 2
+			    )
+			VAR MeanIncome = AVERAGEX(Ranks, [@IncomeRank])
+			VAR MeanImpact = AVERAGEX(Ranks, [@ImpactRank])
+			VAR Numerator = SUMX(Ranks, ([@IncomeRank] - MeanIncome) * ([@ImpactRank] - MeanImpact))
+			VAR IncomeVariance = SUMX(Ranks, ([@IncomeRank] - MeanIncome) ^ 2)
+			VAR ImpactVariance = SUMX(Ranks, ([@ImpactRank] - MeanImpact) ^ 2)
+			RETURN IF(COUNTROWS(Pairs) >= 3, DIVIDE(Numerator, SQRT(IncomeVariance * ImpactVariance)))
+			)
+		formatString: 0.00;-0.00;0.00
+		displayFolder: Income and impacts
+
+	measure 'Snapshot Spearman rho' =
+			VAR ComparisonYear = [Impact snapshot year]
+			RETURN CALCULATE([Income–impact Spearman rho], 'Year'[Year] = ComparisonYear)
+		formatString: 0.00;-0.00;0.00
+		displayFolder: Income and impacts
+
+	measure 'Snapshot paired countries' =
+			VAR ComparisonYear = [Impact snapshot year]
+			RETURN CALCULATE([Countries with matched observations], 'Year'[Year] = ComparisonYear)
+		formatString: 0
+		displayFolder: Income and impacts
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Country Code
+
+	column 'Indicator Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+	column Year
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Value
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition 'Economic Fact' = m
+		mode: import
+		source =
+				ToAnnualFact(EconomyWide, 3)

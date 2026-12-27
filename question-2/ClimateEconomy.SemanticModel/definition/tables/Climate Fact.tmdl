@@ -1,0 +1,170 @@
+/// One row per country, year, and selected CCI indicator. Blank observations are retained.
+table 'Climate Fact'
+
+	/// Mean annual anomaly in degrees Celsius versus the IMF series baseline of 1951–1980. Countries carry equal weight when combined.
+	measure 'Temperature anomaly' =
+			CALCULATE(AVERAGE('Climate Fact'[Value]), 'Climate Indicator'[Code] = "AMGST_dC")
+		formatString: 0.00
+		displayFolder: Climate
+
+	/// Count of reported climate-related disasters. Blank means the source provides no observation.
+	measure 'Reported disasters' =
+			CALCULATE(SUM('Climate Fact'[Value]), 'Climate Indicator'[Code] = "NDT_NUM")
+		formatString: #,0
+		displayFolder: Climate
+
+	/// Reported floods, a subset of reported disasters. Missing counts stay blank.
+	measure 'Reported floods' =
+			CALCULATE(SUM('Climate Fact'[Value]), 'Climate Indicator'[Code] = "NDF_NUM")
+		formatString: #,0
+		displayFolder: Climate
+
+	/// People affected as recorded in the IMF aggregate series. The count may include repeat impacts.
+	measure 'People affected' =
+			CALCULATE(SUM('Climate Fact'[Value]), 'Climate Indicator'[Code] = "TAPY_NUM")
+		formatString: #,0
+		displayFolder: Climate
+
+	measure 'Land area' =
+			CALCULATE(SUM('Climate Fact'[Value]), 'Climate Indicator'[Code] = "LA_1000HA")
+		formatString: #,0
+		displayFolder: Land cover
+		isHidden
+
+	measure 'Tree area' =
+			CALCULATE(SUM('Climate Fact'[Value]), 'Climate Indicator'[Code] = "LC_TCA_1000HA")
+		formatString: #,0
+		displayFolder: Land cover
+		isHidden
+
+	measure 'Artificial area' =
+			CALCULATE(SUM('Climate Fact'[Value]), 'Climate Indicator'[Code] = "LC_AS_1000HA")
+		formatString: #,0
+		displayFolder: Land cover
+		isHidden
+
+	measure 'Barren area' =
+			CALCULATE(SUM('Climate Fact'[Value]), 'Climate Indicator'[Code] = "LC_TBL_1000HA")
+		formatString: #,0
+		displayFolder: Land cover
+		isHidden
+
+	/// Index rebased to 100 in 2015 for each country. Use to compare changes relative to 2015.
+	measure 'Climate-altering land index' =
+			CALCULATE(AVERAGE('Climate Fact'[Value]), 'Climate Indicator'[Code] = "LC_CAII_IX")
+		formatString: 0.00
+		displayFolder: Land cover
+
+	measure 'Latest temperature anomaly' =
+			VAR ComparisonYear = MAX('Year'[Year])
+			RETURN CALCULATE([Temperature anomaly], 'Year'[Year] = ComparisonYear)
+		formatString: 0.00
+		displayFolder: Climate
+
+	measure 'Latest climate year' =
+			MAX('Year'[Year])
+		formatString: 0
+		displayFolder: Climate
+
+	measure 'Land snapshot year' =
+			SELECTEDVALUE('Snapshot Year'[Year], 2022)
+		formatString: 0
+		displayFolder: Land cover
+
+	measure 'Latest land index' =
+			VAR ComparisonYear = [Land snapshot year]
+			RETURN CALCULATE([Climate-altering land index], 'Year'[Year] = ComparisonYear)
+		formatString: 0.00
+		displayFolder: Land cover
+
+	measure 'Land snapshot label' =
+			"Land-cover shares in " & FORMAT([Land snapshot year], "0")
+		displayFolder: Land cover
+
+	measure 'Temperature comparison label' =
+			"Temperature anomaly by country in " & FORMAT([Latest climate year], "0")
+		displayFolder: Climate
+
+	/// Area divided by total land area for the same country and year. Both source series use thousands of hectares.
+	measure 'Tree-covered share' =
+			VAR ComparisonYear = [Land snapshot year]
+			VAR Area = CALCULATE([Tree area], 'Year'[Year] = ComparisonYear)
+			VAR Total = CALCULATE([Land area], 'Year'[Year] = ComparisonYear)
+			RETURN DIVIDE(Area, Total)
+		formatString: 0.0%
+		displayFolder: Land cover
+
+	/// Area divided by total land area for the same country and year. Both source series use thousands of hectares.
+	measure 'Artificial surface share' =
+			VAR ComparisonYear = [Land snapshot year]
+			VAR Area = CALCULATE([Artificial area], 'Year'[Year] = ComparisonYear)
+			VAR Total = CALCULATE([Land area], 'Year'[Year] = ComparisonYear)
+			RETURN DIVIDE(Area, Total)
+		formatString: 0.0%
+		displayFolder: Land cover
+
+	/// Area divided by total land area for the same country and year. Both source series use thousands of hectares.
+	measure 'Terrestrial barren share' =
+			VAR ComparisonYear = [Land snapshot year]
+			VAR Area = CALCULATE([Barren area], 'Year'[Year] = ComparisonYear)
+			VAR Total = CALCULATE([Land area], 'Year'[Year] = ComparisonYear)
+			RETURN DIVIDE(Area, Total)
+		formatString: 0.0%
+		displayFolder: Land cover
+
+	/// Matched country and year only. WEO population is in millions.
+	measure 'People affected per 100,000' =
+			IF(
+			    HASONEVALUE('Country'[Code]) && HASONEVALUE('Year'[Year]),
+			    DIVIDE([People affected], [Population (millions)] * 10)
+			)
+		formatString: #,0.0
+		displayFolder: Disaster impacts
+
+	measure 'Affected rate in snapshot' =
+			VAR ComparisonYear = [Impact snapshot year]
+			RETURN CALCULATE([People affected per 100,000], 'Year'[Year] = ComparisonYear)
+		formatString: #,0.0
+		displayFolder: Disaster impacts
+
+	measure 'People affected in snapshot' =
+			VAR ComparisonYear = [Impact snapshot year]
+			RETURN CALCULATE([People affected], 'Year'[Year] = ComparisonYear)
+		formatString: #,0
+		displayFolder: Disaster impacts
+
+	/// Plot encoding for a long-tailed distribution. Preserves valid zeros, leaves missing values blank.
+	measure 'Impact rate on log scale' =
+			VAR Rate = [Affected rate in snapshot]
+			RETURN IF(NOT ISBLANK(Rate), LOG10(1 + Rate))
+		formatString: 0.00
+		displayFolder: Disaster impacts
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Country Code
+
+	column 'Indicator Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+	column Year
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Value
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition 'Climate Fact' = m
+		mode: import
+		source =
+				ToAnnualFact(ClimateWide, 9)

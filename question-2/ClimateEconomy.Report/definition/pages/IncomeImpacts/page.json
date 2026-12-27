@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "IncomeImpacts",
+  "displayName": "Income and impacts",
+  "displayOption": "FitToPage",
+  "height": 880,
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F6F6'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "23d7c19c1dd9fbab55a8",
+      "target": "19fe62bcabf41f82cc63",
+      "type": "NoFilter"
+    },
+    {
+      "source": "23d7c19c1dd9fbab55a8",
+      "target": "ac6d8f813e3fd91bf16c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5af82d93f9e1cd75f814",
+      "target": "19fe62bcabf41f82cc63",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5af82d93f9e1cd75f814",
+      "target": "ac6d8f813e3fd91bf16c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ac6d8f813e3fd91bf16c",
+      "target": "23d7c19c1dd9fbab55a8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ac6d8f813e3fd91bf16c",
+      "target": "5af82d93f9e1cd75f814",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ac6d8f813e3fd91bf16c",
+      "target": "19fe62bcabf41f82cc63",
+      "type": "NoFilter"
+    }
+  ]
+}

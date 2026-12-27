@@ -1,0 +1,39 @@
+/// IMF series descriptions and scale for the study selection.
+table 'Climate Indicator'
+
+	column Code
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Code
+
+	column Indicator
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Indicator
+
+	column Scale
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scale
+
+	column 'Classification Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Classification Code
+
+	column Classification
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Classification
+
+	partition 'Climate Indicator' = m
+		mode: import
+		source =
+				let
+				    Metadata = Table.SelectColumns(ClimateWide, {"indicator_code", "indicator_name", "scale", "classification_code", "classification"}),
+				    Unique = Table.Distinct(Metadata),
+				    Renamed = Table.RenameColumns(Unique, {{"indicator_code", "Code"}, {"indicator_name", "Indicator"}, {"scale", "Scale"}, {"classification_code", "Classification Code"}, {"classification", "Classification"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Code", type text}, {"Indicator", type text}, {"Scale", type text}, {"Classification Code", type text}, {"Classification", type text}}, "en-US")
+				in
+				    Typed

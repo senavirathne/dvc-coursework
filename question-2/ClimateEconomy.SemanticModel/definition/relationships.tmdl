@@ -1,0 +1,29 @@
+relationship b7868ded-ef69-5838-a9ae-255b8706761a
+	fromColumn: 'Climate Fact'.'Country Code'
+	toColumn: Country.Code
+	crossFilteringBehavior: oneDirection
+
+relationship 9af53d65-7442-5043-abf5-e856027b6c0b
+	fromColumn: 'Climate Fact'.Year
+	toColumn: Year.Year
+	crossFilteringBehavior: oneDirection
+
+relationship 3e8a8e95-e554-5a56-959f-7215fc84c233
+	fromColumn: 'Climate Fact'.'Indicator Code'
+	toColumn: 'Climate Indicator'.Code
+	crossFilteringBehavior: oneDirection
+
+relationship 82cbe990-1982-512f-a041-a61b35db7fcf
+	fromColumn: 'Economic Fact'.'Country Code'
+	toColumn: Country.Code
+	crossFilteringBehavior: oneDirection
+
+relationship 2627ec1e-7f32-5ba9-9a78-00ebb057643b
+	fromColumn: 'Economic Fact'.Year
+	toColumn: Year.Year
+	crossFilteringBehavior: oneDirection
+
+relationship afd94a23-d925-5591-8174-02755ac5a22c
+	fromColumn: 'Economic Fact'.'Indicator Code'
+	toColumn: 'Economic Indicator'.Code
+	crossFilteringBehavior: oneDirection

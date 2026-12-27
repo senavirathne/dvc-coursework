@@ -1,0 +1,29 @@
+/// IMF series descriptions and scale for the study selection.
+table 'Economic Indicator'
+
+	column Code
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Code
+
+	column Indicator
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Indicator
+
+	column Scale
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scale
+
+	partition 'Economic Indicator' = m
+		mode: import
+		source =
+				let
+				    Metadata = Table.SelectColumns(EconomyWide, {"indicator_code", "indicator_name", "scale"}),
+				    Unique = Table.Distinct(Metadata),
+				    Renamed = Table.RenameColumns(Unique, {{"indicator_code", "Code"}, {"indicator_name", "Indicator"}, {"scale", "Scale"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Code", type text}, {"Indicator", type text}, {"Scale", type text}}, "en-US")
+				in
+				    Typed

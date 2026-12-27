@@ -1,0 +1,41 @@
+/// Study countries by ISO3 and geographic region. Country names are abbreviated for chart labels.
+table Country
+
+	column Code
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Code
+
+	column Country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Country = m
+		mode: import
+		source =
+				#table(type table [Code=text, Country=text, Region=text], {
+				        {"AUS", "Australia", "Oceania"},
+				        {"BGD", "Bangladesh", "Asia"},
+				        {"BRA", "Brazil", "South America"},
+				        {"CAN", "Canada", "North America"},
+				        {"CHN", "China", "Asia"},
+				        {"DEU", "Germany", "Europe"},
+				        {"ETH", "Ethiopia", "Africa"},
+				        {"FRA", "France", "Europe"},
+				        {"IND", "India", "Asia"},
+				        {"JPN", "Japan", "Asia"},
+				        {"KEN", "Kenya", "Africa"},
+				        {"LKA", "Sri Lanka", "Asia"},
+				        {"MEX", "Mexico", "North America"},
+				        {"NGA", "Nigeria", "Africa"},
+				        {"PHL", "Philippines", "Asia"},
+				        {"USA", "United States", "North America"},
+				        {"ZAF", "South Africa", "Africa"}
+				})

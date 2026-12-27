@@ -1,0 +1,36 @@
+{
+  "name": "ClimateEconomy-7ed5c882.json",
+  "dataColors": [
+    "#087F76",
+    "#A36522",
+    "#28547A",
+    "#895775",
+    "#557433",
+    "#74493C"
+  ],
+  "foreground": "#122C39",
+  "background": "#FFFFFF",
+  "tableAccent": "#087F76",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#122C39"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#122C39"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#122C39"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 24,
+      "color": "#122C39"
+    }
+  }
+}

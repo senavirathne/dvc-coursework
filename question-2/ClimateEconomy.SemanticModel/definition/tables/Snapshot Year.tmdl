@@ -1,0 +1,14 @@
+/// Disconnected slicer. Selects chart snapshot years independently of annual trend axes.
+table 'Snapshot Year'
+
+	column Year
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition 'Snapshot Year' = m
+		mode: import
+		source =
+				#table(type table [Year=Int64.Type], List.Transform(StudyYears, each {_}))
