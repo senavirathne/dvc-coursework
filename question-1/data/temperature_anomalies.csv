@@ -1,0 +1,426 @@
+country_code,country,year,temperature_anomaly_c
+AUS,Australia,2000,0.085
+AUS,Australia,2001,0.281
+AUS,Australia,2002,0.664
+AUS,Australia,2003,0.77
+AUS,Australia,2004,0.649
+AUS,Australia,2005,1.12
+AUS,Australia,2006,0.629
+AUS,Australia,2007,0.842
+AUS,Australia,2008,0.541
+AUS,Australia,2009,0.949
+AUS,Australia,2010,0.605
+AUS,Australia,2011,0.14
+AUS,Australia,2012,0.239
+AUS,Australia,2013,1.429
+AUS,Australia,2014,1.124
+AUS,Australia,2015,1.02
+AUS,Australia,2016,1.105
+AUS,Australia,2017,1.072
+AUS,Australia,2018,1.059
+AUS,Australia,2019,1.36
+AUS,Australia,2020,1.353
+AUS,Australia,2021,0.551
+AUS,Australia,2022,0.678
+AUS,Australia,2023,0.877
+AUS,Australia,2024,1.446
+BGD,Bangladesh,2000,0.361
+BGD,Bangladesh,2001,0.466
+BGD,Bangladesh,2002,0.547
+BGD,Bangladesh,2003,0.442
+BGD,Bangladesh,2004,0.45
+BGD,Bangladesh,2005,0.845
+BGD,Bangladesh,2006,1.032
+BGD,Bangladesh,2007,0.451
+BGD,Bangladesh,2008,0.229
+BGD,Bangladesh,2009,1.066
+BGD,Bangladesh,2010,1.054
+BGD,Bangladesh,2011,0.382
+BGD,Bangladesh,2012,0.541
+BGD,Bangladesh,2013,0.516
+BGD,Bangladesh,2014,0.759
+BGD,Bangladesh,2015,0.905
+BGD,Bangladesh,2016,1.476
+BGD,Bangladesh,2017,1.288
+BGD,Bangladesh,2018,1.065
+BGD,Bangladesh,2019,1.312
+BGD,Bangladesh,2020,1.109
+BGD,Bangladesh,2021,1.498
+BGD,Bangladesh,2022,1.406
+BGD,Bangladesh,2023,1.809
+BGD,Bangladesh,2024,1.638
+BRA,Brazil,2000,0.533
+BRA,Brazil,2001,0.795
+BRA,Brazil,2002,1.071
+BRA,Brazil,2003,0.964
+BRA,Brazil,2004,0.82
+BRA,Brazil,2005,1.157
+BRA,Brazil,2006,0.836
+BRA,Brazil,2007,0.989
+BRA,Brazil,2008,0.73
+BRA,Brazil,2009,0.966
+BRA,Brazil,2010,1.133
+BRA,Brazil,2011,0.806
+BRA,Brazil,2012,1.077
+BRA,Brazil,2013,0.996
+BRA,Brazil,2014,1.217
+BRA,Brazil,2015,1.601
+BRA,Brazil,2016,1.545
+BRA,Brazil,2017,1.441
+BRA,Brazil,2018,1.201
+BRA,Brazil,2019,1.589
+BRA,Brazil,2020,1.499
+BRA,Brazil,2021,1.223
+BRA,Brazil,2022,1.03
+BRA,Brazil,2023,1.689
+BRA,Brazil,2024,2.081
+CAN,Canada,2000,1.315
+CAN,Canada,2001,1.445
+CAN,Canada,2002,0.556
+CAN,Canada,2003,1.268
+CAN,Canada,2004,0.503
+CAN,Canada,2005,1.303
+CAN,Canada,2006,2.369
+CAN,Canada,2007,1.351
+CAN,Canada,2008,0.876
+CAN,Canada,2009,0.558
+CAN,Canada,2010,2.934
+CAN,Canada,2011,1.463
+CAN,Canada,2012,2.161
+CAN,Canada,2013,1.21
+CAN,Canada,2014,0.304
+CAN,Canada,2015,1.287
+CAN,Canada,2016,2.432
+CAN,Canada,2017,1.545
+CAN,Canada,2018,0.531
+CAN,Canada,2019,1.33
+CAN,Canada,2020,1.16
+CAN,Canada,2021,2.534
+CAN,Canada,2022,1.286
+CAN,Canada,2023,2.374
+CAN,Canada,2024,3.366
+CHN,China,2000,0.571
+CHN,China,2001,1.037
+CHN,China,2002,1.129
+CHN,China,2003,0.821
+CHN,China,2004,1.107
+CHN,China,2005,1.04
+CHN,China,2006,1.224
+CHN,China,2007,1.527
+CHN,China,2008,1.079
+CHN,China,2009,1.326
+CHN,China,2010,0.958
+CHN,China,2011,0.786
+CHN,China,2012,0.625
+CHN,China,2013,1.085
+CHN,China,2014,1.093
+CHN,China,2015,1.308
+CHN,China,2016,1.339
+CHN,China,2017,1.6
+CHN,China,2018,1.397
+CHN,China,2019,1.443
+CHN,China,2020,1.672
+CHN,China,2021,1.708
+CHN,China,2022,1.909
+CHN,China,2023,1.892
+CHN,China,2024,2.272
+DEU,Germany,2000,1.768
+DEU,Germany,2001,1.296
+DEU,Germany,2002,1.493
+DEU,Germany,2003,1.259
+DEU,Germany,2004,0.998
+DEU,Germany,2005,1.024
+DEU,Germany,2006,1.256
+DEU,Germany,2007,2.091
+DEU,Germany,2008,1.543
+DEU,Germany,2009,1.28
+DEU,Germany,2010,0.196
+DEU,Germany,2011,1.121
+DEU,Germany,2012,1.35
+DEU,Germany,2013,0.584
+DEU,Germany,2014,2.519
+DEU,Germany,2015,1.675
+DEU,Germany,2016,1.989
+DEU,Germany,2017,1.652
+DEU,Germany,2018,2.393
+DEU,Germany,2019,2.328
+DEU,Germany,2020,2.512
+DEU,Germany,2021,1.321
+DEU,Germany,2022,2.593
+DEU,Germany,2023,2.458
+DEU,Germany,2024,2.998
+ETH,Ethiopia,2000,0.524
+ETH,Ethiopia,2001,0.691
+ETH,Ethiopia,2002,1.052
+ETH,Ethiopia,2003,1.099
+ETH,Ethiopia,2004,0.809
+ETH,Ethiopia,2005,1.037
+ETH,Ethiopia,2006,0.913
+ETH,Ethiopia,2007,0.823
+ETH,Ethiopia,2008,0.793
+ETH,Ethiopia,2009,1.315
+ETH,Ethiopia,2010,1.272
+ETH,Ethiopia,2011,1.101
+ETH,Ethiopia,2012,0.996
+ETH,Ethiopia,2013,1.156
+ETH,Ethiopia,2014,1.076
+ETH,Ethiopia,2015,1.345
+ETH,Ethiopia,2016,1.39
+ETH,Ethiopia,2017,1.228
+ETH,Ethiopia,2018,0.539
+ETH,Ethiopia,2019,0.959
+ETH,Ethiopia,2020,0.941
+ETH,Ethiopia,2021,1.045
+ETH,Ethiopia,2022,0.995
+ETH,Ethiopia,2023,1.071
+ETH,Ethiopia,2024,1.849
+FRA,France,2000,1.201
+FRA,France,2001,1.42
+FRA,France,2002,1.077
+FRA,France,2003,1.82
+FRA,France,2004,0.996
+FRA,France,2005,1.039
+FRA,France,2006,1.33
+FRA,France,2007,1.423
+FRA,France,2008,1.006
+FRA,France,2009,1.223
+FRA,France,2010,0.403
+FRA,France,2011,1.54
+FRA,France,2012,1.228
+FRA,France,2013,0.728
+FRA,France,2014,2.07
+FRA,France,2015,1.621
+FRA,France,2016,1.797
+FRA,France,2017,1.792
+FRA,France,2018,2.032
+FRA,France,2019,1.998
+FRA,France,2020,2.527
+FRA,France,2021,1.309
+FRA,France,2022,2.906
+FRA,France,2023,2.623
+FRA,France,2024,2.422
+IND,India,2000,0.331
+IND,India,2001,0.456
+IND,India,2002,0.799
+IND,India,2003,0.665
+IND,India,2004,0.54
+IND,India,2005,0.558
+IND,India,2006,0.635
+IND,India,2007,0.6
+IND,India,2008,0.263
+IND,India,2009,1.143
+IND,India,2010,1.134
+IND,India,2011,0.345
+IND,India,2012,0.48
+IND,India,2013,0.421
+IND,India,2014,0.517
+IND,India,2015,0.694
+IND,India,2016,1.071
+IND,India,2017,0.956
+IND,India,2018,0.876
+IND,India,2019,0.795
+IND,India,2020,0.508
+IND,India,2021,0.732
+IND,India,2022,0.775
+IND,India,2023,0.896
+IND,India,2024,1.136
+JPN,Japan,2000,0.622
+JPN,Japan,2001,0.403
+JPN,Japan,2002,0.615
+JPN,Japan,2003,0.303
+JPN,Japan,2004,1.095
+JPN,Japan,2005,0.715
+JPN,Japan,2006,0.365
+JPN,Japan,2007,0.978
+JPN,Japan,2008,0.648
+JPN,Japan,2009,0.789
+JPN,Japan,2010,0.909
+JPN,Japan,2011,0.579
+JPN,Japan,2012,0.37
+JPN,Japan,2013,0.6
+JPN,Japan,2014,0.537
+JPN,Japan,2015,0.813
+JPN,Japan,2016,1.302
+JPN,Japan,2017,0.771
+JPN,Japan,2018,0.899
+JPN,Japan,2019,1.248
+JPN,Japan,2020,1.41
+JPN,Japan,2021,1.237
+JPN,Japan,2022,1.301
+JPN,Japan,2023,1.822
+JPN,Japan,2024,2.19
+KEN,Kenya,2000,0.553
+KEN,Kenya,2001,0.603
+KEN,Kenya,2002,0.764
+KEN,Kenya,2003,0.926
+KEN,Kenya,2004,0.669
+KEN,Kenya,2005,0.928
+KEN,Kenya,2006,0.976
+KEN,Kenya,2007,0.723
+KEN,Kenya,2008,0.792
+KEN,Kenya,2009,1.405
+KEN,Kenya,2010,1.21
+KEN,Kenya,2011,1.098
+KEN,Kenya,2012,0.981
+KEN,Kenya,2013,0.888
+KEN,Kenya,2014,0.968
+KEN,Kenya,2015,1.137
+KEN,Kenya,2016,1.174
+KEN,Kenya,2017,1.401
+KEN,Kenya,2018,0.508
+KEN,Kenya,2019,1.467
+KEN,Kenya,2020,1.164
+KEN,Kenya,2021,1.244
+KEN,Kenya,2022,1.23
+KEN,Kenya,2023,1.424
+KEN,Kenya,2024,1.752
+LKA,Sri Lanka,2000,0.457
+LKA,Sri Lanka,2001,0.702
+LKA,Sri Lanka,2002,0.855
+LKA,Sri Lanka,2003,0.764
+LKA,Sri Lanka,2004,0.677
+LKA,Sri Lanka,2005,0.733
+LKA,Sri Lanka,2006,0.502
+LKA,Sri Lanka,2007,0.496
+LKA,Sri Lanka,2008,0.413
+LKA,Sri Lanka,2009,0.639
+LKA,Sri Lanka,2010,1.008
+LKA,Sri Lanka,2011,0.663
+LKA,Sri Lanka,2012,0.9
+LKA,Sri Lanka,2013,0.791
+LKA,Sri Lanka,2014,0.891
+LKA,Sri Lanka,2015,0.903
+LKA,Sri Lanka,2016,1.264
+LKA,Sri Lanka,2017,0.988
+LKA,Sri Lanka,2018,0.696
+LKA,Sri Lanka,2019,1.114
+LKA,Sri Lanka,2020,1.109
+LKA,Sri Lanka,2021,0.893
+LKA,Sri Lanka,2022,0.862
+LKA,Sri Lanka,2023,1.016
+LKA,Sri Lanka,2024,1.629
+MEX,Mexico,2000,0.555
+MEX,Mexico,2001,0.483
+MEX,Mexico,2002,0.674
+MEX,Mexico,2003,0.832
+MEX,Mexico,2004,0.354
+MEX,Mexico,2005,0.783
+MEX,Mexico,2006,0.911
+MEX,Mexico,2007,0.484
+MEX,Mexico,2008,0.547
+MEX,Mexico,2009,1.043
+MEX,Mexico,2010,0.296
+MEX,Mexico,2011,1.017
+MEX,Mexico,2012,0.909
+MEX,Mexico,2013,0.761
+MEX,Mexico,2014,0.872
+MEX,Mexico,2015,1.096
+MEX,Mexico,2016,1.316
+MEX,Mexico,2017,1.576
+MEX,Mexico,2018,1.188
+MEX,Mexico,2019,1.318
+MEX,Mexico,2020,1.663
+MEX,Mexico,2021,1.113
+MEX,Mexico,2022,1.2
+MEX,Mexico,2023,1.756
+MEX,Mexico,2024,1.873
+NGA,Nigeria,2000,0.591
+NGA,Nigeria,2001,0.272
+NGA,Nigeria,2002,0.792
+NGA,Nigeria,2003,0.859
+NGA,Nigeria,2004,0.816
+NGA,Nigeria,2005,1.238
+NGA,Nigeria,2006,1.315
+NGA,Nigeria,2007,0.947
+NGA,Nigeria,2008,0.696
+NGA,Nigeria,2009,1.388
+NGA,Nigeria,2010,1.512
+NGA,Nigeria,2011,0.951
+NGA,Nigeria,2012,0.614
+NGA,Nigeria,2013,1.014
+NGA,Nigeria,2014,1.101
+NGA,Nigeria,2015,1.26
+NGA,Nigeria,2016,1.228
+NGA,Nigeria,2017,1.245
+NGA,Nigeria,2018,1.152
+NGA,Nigeria,2019,1.26
+NGA,Nigeria,2020,1.157
+NGA,Nigeria,2021,1.647
+NGA,Nigeria,2022,0.969
+NGA,Nigeria,2023,1.599
+NGA,Nigeria,2024,1.559
+PHL,Philippines,2000,0.642
+PHL,Philippines,2001,0.757
+PHL,Philippines,2002,0.661
+PHL,Philippines,2003,0.78
+PHL,Philippines,2004,0.678
+PHL,Philippines,2005,0.787
+PHL,Philippines,2006,0.829
+PHL,Philippines,2007,0.877
+PHL,Philippines,2008,0.543
+PHL,Philippines,2009,0.677
+PHL,Philippines,2010,1.018
+PHL,Philippines,2011,0.585
+PHL,Philippines,2012,0.879
+PHL,Philippines,2013,1.018
+PHL,Philippines,2014,0.87
+PHL,Philippines,2015,1.109
+PHL,Philippines,2016,1.569
+PHL,Philippines,2017,1.192
+PHL,Philippines,2018,1.225
+PHL,Philippines,2019,1.304
+PHL,Philippines,2020,1.447
+PHL,Philippines,2021,1.309
+PHL,Philippines,2022,1.275
+PHL,Philippines,2023,1.44
+PHL,Philippines,2024,1.542
+USA,United States,2000,1.005
+USA,United States,2001,0.792
+USA,United States,2002,0.954
+USA,United States,2003,0.991
+USA,United States,2004,0.866
+USA,United States,2005,1.155
+USA,United States,2006,1.029
+USA,United States,2007,1.143
+USA,United States,2008,0.211
+USA,United States,2009,0.401
+USA,United States,2010,0.701
+USA,United States,2011,0.541
+USA,United States,2012,1.458
+USA,United States,2013,0.616
+USA,United States,2014,0.509
+USA,United States,2015,1.533
+USA,United States,2016,2.216
+USA,United States,2017,1.421
+USA,United States,2018,1.267
+USA,United States,2019,1.023
+USA,United States,2020,1.315
+USA,United States,2021,1.155
+USA,United States,2022,1.202
+USA,United States,2023,1.199
+USA,United States,2024,1.95
+ZAF,South Africa,2000,0.275
+ZAF,South Africa,2001,0.527
+ZAF,South Africa,2002,0.513
+ZAF,South Africa,2003,0.933
+ZAF,South Africa,2004,0.974
+ZAF,South Africa,2005,1.192
+ZAF,South Africa,2006,0.461
+ZAF,South Africa,2007,0.878
+ZAF,South Africa,2008,0.734
+ZAF,South Africa,2009,0.76
+ZAF,South Africa,2010,1.157
+ZAF,South Africa,2011,0.474
+ZAF,South Africa,2012,0.644
+ZAF,South Africa,2013,0.797
+ZAF,South Africa,2014,0.933
+ZAF,South Africa,2015,1.367
+ZAF,South Africa,2016,1.686
+ZAF,South Africa,2017,1.189
+ZAF,South Africa,2018,1.109
+ZAF,South Africa,2019,1.939
+ZAF,South Africa,2020,1
+ZAF,South Africa,2021,0.867
+ZAF,South Africa,2022,1.09
+ZAF,South Africa,2023,1.168
+ZAF,South Africa,2024,1.536
